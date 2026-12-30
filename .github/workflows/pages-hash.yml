@@ -1,0 +1,72 @@
+name: Deploy to GitHub Pages (filename-hash)
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
+    outputs:
+      artifact_name: ${{ env.PAGES_ARTIFACT }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      # 配信用に dist を作る（ソースはそのまま）
+      - name: Prepare dist
+        run: |
+          rm -rf dist
+          mkdir -p dist
+          rsync -a --delete \
+            --exclude ".git" \
+            --exclude ".github" \
+            --exclude "dist" \
+            ./ dist/
+
+      # dist内の .js/.css を name.<hash>.ext にリネームし、HTML参照を更新
+      - name: Hash filenames and rewrite HTML
+        run: |
+          node .github/scripts/hashfilenames.mjs dist
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          name: ${{ env.PAGES_ARTIFACT }}
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
+        with:
+          # 公開だけを再実行した場合も、ビルド時の名前で取得する。
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
