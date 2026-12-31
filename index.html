@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="./css/breadcrumbs.css">
 
   <script defer src="./src/header.js"></script>
+  <script defer src="./src/version.js"></script>
   <script defer src="./lib/qrcode.js?2026.12.20"></script>
   <script defer src="./src/main.js?2026.12.20"></script>
   <script defer src="./src/logo.js"></script>
@@ -30,12 +31,11 @@
 <body>
   <div id="contents">
     <header>
-      <h1>
-        <button type="button" id="logo" aria-label="ロゴのアニメーションを再生" disabled>
-          <img src="./images/favicon.png?2023.10.27" alt="" width="40" height="40">
-        </button>
-        <a class="page-title">QRコード作成ツール</a>
-      </h1>
+      <button type="button" id="logo" aria-label="ロゴのアニメーションを再生" disabled>
+        <img src="./images/favicon.png?2023.10.27" alt="" width="40" height="40">
+      </button>
+      <h1><a class="page-title">QRコード作成ツール</a></h1>
+      <span id="version-info">LOCAL</span>
     </header>
     <nav class="breadcrumbs" aria-label="パンくず">
       <ol>
