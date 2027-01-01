@@ -48,26 +48,31 @@
       <a id="logo-link" href="https://tatt61880.github.io/" target="_blank" rel="noopener noreferrer"
         hidden>tatt61880.github.io ↗</a>
     </div>
-    <ul>
-      <li>QRコードは株式会社デンソーウェーブの登録商標です</li>
-      <li>日本語・絵文字に対応しています（UTF-8）</li>
-      <li>自己責任でご利用ください</li>
-    </ul>
-    <div class="inner">
-      <textarea id="input-text" rows="2" placeholder="URLや文字列を入力してください" aria-label="QRコードにする文字列"
-        aria-describedby="error-message"></textarea>
-      <p id="error-message" role="alert" hidden></p>
-      <label class="label-option"><input type="checkbox" id="include-label">入力内容をラベルとして画像に含める</label>
+    <main>
+      <noscript>
+        <p>QRコードを作成するには、JavaScriptを有効にしてください。</p>
+      </noscript>
+      <ul>
+        <li>QRコードは株式会社デンソーウェーブの登録商標です</li>
+        <li>日本語・絵文字に対応しています（UTF-8）</li>
+        <li>自己責任でご利用ください</li>
+      </ul>
+      <div class="inner">
+        <textarea id="input-text" rows="2" placeholder="URLや文字列を入力してください" aria-label="QRコードにする文字列"
+          aria-describedby="error-message"></textarea>
+        <p id="error-message" role="alert" hidden></p>
+        <label class="label-option"><input type="checkbox" id="include-label">入力内容をラベルとして画像に含める</label>
 
-      <div id="qrcode"></div>
-      <div id="actions" hidden>
-        <button type="button" id="expand" aria-haspopup="dialog">拡大表示</button>
-        <a id="save">PNG保存</a>
+        <div id="qrcode"></div>
+        <div id="actions" hidden>
+          <button type="button" id="expand" aria-haspopup="dialog">拡大表示</button>
+          <a id="save">PNG保存</a>
+        </div>
+        <dialog id="preview" aria-label="QRコードの拡大表示">
+          <form method="dialog"><button type="submit">閉じる</button></form>
+        </dialog>
       </div>
-      <dialog id="preview" aria-label="QRコードの拡大表示">
-        <form method="dialog"><button type="submit">閉じる</button></form>
-      </dialog>
-    </div>
+    </main>
 
     <footer>
       <h2>このページの作者</h2>
