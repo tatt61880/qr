@@ -186,11 +186,15 @@ footer {
 }
 
 footer h2 {
-  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 10px;
   margin: 0;
   font-size: 1.125rem;
+  line-height: 1.5;
   color: #000055;
-  background-color: #e1e7ff;
+  background-color: #e8edff;
 }
 
 .profile-links a {
