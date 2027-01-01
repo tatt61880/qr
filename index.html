@@ -54,8 +54,10 @@
       <li>自己責任でご利用ください</li>
     </ul>
     <div class="inner">
-      <textarea id="input-text" rows="2" aria-label="QRコードにする文字列" aria-describedby="error-message"></textarea>
+      <textarea id="input-text" rows="2" placeholder="URLや文字列を入力してください" aria-label="QRコードにする文字列"
+        aria-describedby="error-message"></textarea>
       <p id="error-message" role="alert" hidden></p>
+      <label class="label-option"><input type="checkbox" id="include-label">入力内容をラベルとして画像に含める</label>
 
       <div id="qrcode"></div>
       <div id="actions" hidden>

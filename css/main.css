@@ -77,11 +77,28 @@ ul {
 
 #input-text {
   width: min(400px, 90%);
-  margin-bottom: 10px;
   font-family: inherit;
   font-size: 1.2rem;
   resize: vertical;
   border: solid 1px #808080;
+}
+
+.label-option {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  width: fit-content;
+  min-height: 36px;
+  margin: 0 auto;
+  cursor: pointer;
+}
+
+.label-option input {
+  width: 1em;
+  height: 1em;
+  margin: 0;
+  font: inherit;
+  cursor: inherit;
 }
 
 #qrcode {
@@ -151,8 +168,8 @@ ul {
 /* 画像自体に4マス分の余白があるので、閉じるボタン以外の領域をすべて使う。 */
 #preview img {
   align-self: center;
-  max-width: 100%;
-  height: min(100%, 100vw);
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   image-rendering: pixelated;
 }
@@ -172,8 +189,6 @@ ul {
   #preview img {
     grid-row: 1;
     grid-column: 2;
-    width: 100%;
-    height: auto;
   }
 }
 
