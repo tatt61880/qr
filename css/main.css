@@ -71,6 +71,10 @@ div {
   padding-bottom: 5px;
 }
 
+noscript p {
+  margin-inline: 10px;
+}
+
 ul {
   margin-top: 0;
   text-align: left;
